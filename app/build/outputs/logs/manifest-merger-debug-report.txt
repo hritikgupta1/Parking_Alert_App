@@ -1,20 +1,20 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:34:9-42:20
+INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:35:9-43:20
 	android:grantUriPermissions
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:38:13-47
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:39:13-47
 	android:authorities
 		INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:36:13-64
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:37:13-64
 	android:exported
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:37:13-37
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:38:13-37
 	android:name
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:35:13-62
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:36:13-62
 manifest
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:1:1-59:12
-INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:1:1-59:12
-INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:1:1-59:12
-INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:1:1-59:12
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:1:1-60:12
+INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:1:1-60:12
+INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:1:1-60:12
+INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:1:1-60:12
 MERGED from [io.coil-kt:coil-compose:2.7.0] C:\Users\hrith\.gradle\caches\8.9\transforms\03db438334623e4776fe40f0d2090a64\transformed\coil-compose-2.7.0\AndroidManifest.xml:2:1-7:12
 MERGED from [io.coil-kt:coil-compose-base:2.7.0] C:\Users\hrith\.gradle\caches\8.9\transforms\4ff4b783af938542aadf1d06dc44505b\transformed\coil-compose-base-2.7.0\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.compose.material3:material3-android:1.3.1] C:\Users\hrith\.gradle\caches\8.9\transforms\25fd63de38853c642cc3e993200b678a\transformed\material3-release\AndroidManifest.xml:17:1-22:12
@@ -183,9 +183,19 @@ uses-permission#android.permission.FOREGROUND_SERVICE_DATA_SYNC
 ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:15:5-87
 	android:name
 		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:15:22-84
+uses-permission#android.permission.WAKE_LOCK
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:16:5-68
+MERGED from [com.google.firebase:firebase-messaging:24.1.0] C:\Users\hrith\.gradle\caches\8.9\transforms\4aaba2256ff020fd3ca53dfa566f35cf\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:24:5-68
+MERGED from [com.google.firebase:firebase-messaging:24.1.0] C:\Users\hrith\.gradle\caches\8.9\transforms\4aaba2256ff020fd3ca53dfa566f35cf\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:24:5-68
+MERGED from [com.google.android.gms:play-services-cloud-messaging:17.2.0] C:\Users\hrith\.gradle\caches\8.9\transforms\576509480dd7b0d4d815c306b76c9de3\transformed\play-services-cloud-messaging-17.2.0\AndroidManifest.xml:9:5-68
+MERGED from [com.google.android.gms:play-services-cloud-messaging:17.2.0] C:\Users\hrith\.gradle\caches\8.9\transforms\576509480dd7b0d4d815c306b76c9de3\transformed\play-services-cloud-messaging-17.2.0\AndroidManifest.xml:9:5-68
+MERGED from [androidx.work:work-runtime:2.10.0] C:\Users\hrith\.gradle\caches\8.9\transforms\5da01992329a12ef571a79c1dfe27936\transformed\work-runtime-2.10.0\AndroidManifest.xml:23:5-68
+MERGED from [androidx.work:work-runtime:2.10.0] C:\Users\hrith\.gradle\caches\8.9\transforms\5da01992329a12ef571a79c1dfe27936\transformed\work-runtime-2.10.0\AndroidManifest.xml:23:5-68
+	android:name
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:16:22-65
 application
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:17:5-58:19
-INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:17:5-58:19
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:18:5-59:19
+INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:18:5-59:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.7.6] C:\Users\hrith\.gradle\caches\8.9\transforms\c32a2a79e526263b265bf0c0ee997310\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.7.6] C:\Users\hrith\.gradle\caches\8.9\transforms\c32a2a79e526263b265bf0c0ee997310\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\hrith\.gradle\caches\8.9\transforms\a4b8548b23f7daaf3c6b49ce735467be\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:8:5-16:19
@@ -261,57 +271,57 @@ MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\hrith\.gradle\c
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.15.0] C:\Users\hrith\.gradle\caches\8.9\transforms\35214833ecb4fe21988a6469934348d2\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:20:9-35
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:21:9-35
 	android:label
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:19:9-44
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:20:9-44
 	android:allowBackup
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:18:9-35
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:19:9-35
 	android:theme
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:21:9-72
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:22:9-72
 activity#com.hritik.parkingalert.MainActivity
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:23:9-32:20
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:24:9-33:20
 	android:exported
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:25:13-36
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:26:13-36
 	android:name
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:24:13-41
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:25:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:27:13-30:29
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:28:13-31:29
 action#android.intent.action.MAIN
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:28:17-69
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:29:17-69
 	android:name
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:28:25-66
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:29:25-66
 category#android.intent.category.LAUNCHER
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:29:17-77
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:30:17-77
 	android:name
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:29:27-74
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:30:27-74
 service#com.hritik.parkingalert.ParkingAlertForegroundService
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:44:9-48:56
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:45:9-49:56
 	android:enabled
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:46:13-35
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:47:13-35
 	android:exported
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:47:13-37
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:48:13-37
 	android:foregroundServiceType
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:48:13-53
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:49:13-53
 	android:name
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:45:13-58
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:46:13-58
 service#com.hritik.parkingalert.MyFirebaseMessagingService
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:50:9-56:19
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:51:9-57:19
 	android:exported
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:52:13-37
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:53:13-37
 	android:name
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:51:13-55
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:52:13-55
 intent-filter#action:name:com.google.firebase.MESSAGING_EVENT
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:53:13-55:29
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:54:13-56:29
 action#com.google.firebase.MESSAGING_EVENT
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:54:17-78
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:55:17-78
 	android:name
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:54:25-75
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:55:25-75
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:39:13-41:54
+ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:40:13-42:54
 	android:resource
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:41:17-51
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:42:17-51
 	android:name
-		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:40:17-67
+		ADDED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml:41:17-67
 uses-sdk
 INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from D:\Hritik Gupta\project\ParkingAlert_Final\app\src\main\AndroidManifest.xml
@@ -724,14 +734,6 @@ ADDED from [com.google.firebase:firebase-firestore:25.1.2] C:\Users\hrith\.gradl
 		ADDED from [com.google.firebase:firebase-firestore:25.1.2] C:\Users\hrith\.gradle\caches\8.9\transforms\564cad1a1aa8c8cbe5402ac6ebf27e4d\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:22:17-82
 	android:name
 		ADDED from [com.google.firebase:firebase-firestore:25.1.2] C:\Users\hrith\.gradle\caches\8.9\transforms\564cad1a1aa8c8cbe5402ac6ebf27e4d\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:21:17-111
-uses-permission#android.permission.WAKE_LOCK
-ADDED from [com.google.firebase:firebase-messaging:24.1.0] C:\Users\hrith\.gradle\caches\8.9\transforms\4aaba2256ff020fd3ca53dfa566f35cf\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:24:5-68
-MERGED from [com.google.android.gms:play-services-cloud-messaging:17.2.0] C:\Users\hrith\.gradle\caches\8.9\transforms\576509480dd7b0d4d815c306b76c9de3\transformed\play-services-cloud-messaging-17.2.0\AndroidManifest.xml:9:5-68
-MERGED from [com.google.android.gms:play-services-cloud-messaging:17.2.0] C:\Users\hrith\.gradle\caches\8.9\transforms\576509480dd7b0d4d815c306b76c9de3\transformed\play-services-cloud-messaging-17.2.0\AndroidManifest.xml:9:5-68
-MERGED from [androidx.work:work-runtime:2.10.0] C:\Users\hrith\.gradle\caches\8.9\transforms\5da01992329a12ef571a79c1dfe27936\transformed\work-runtime-2.10.0\AndroidManifest.xml:23:5-68
-MERGED from [androidx.work:work-runtime:2.10.0] C:\Users\hrith\.gradle\caches\8.9\transforms\5da01992329a12ef571a79c1dfe27936\transformed\work-runtime-2.10.0\AndroidManifest.xml:23:5-68
-	android:name
-		ADDED from [com.google.firebase:firebase-messaging:24.1.0] C:\Users\hrith\.gradle\caches\8.9\transforms\4aaba2256ff020fd3ca53dfa566f35cf\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:24:22-65
 uses-permission#com.google.android.c2dm.permission.RECEIVE
 ADDED from [com.google.firebase:firebase-messaging:24.1.0] C:\Users\hrith\.gradle\caches\8.9\transforms\4aaba2256ff020fd3ca53dfa566f35cf\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:26:5-82
 MERGED from [com.google.android.gms:play-services-cloud-messaging:17.2.0] C:\Users\hrith\.gradle\caches\8.9\transforms\576509480dd7b0d4d815c306b76c9de3\transformed\play-services-cloud-messaging-17.2.0\AndroidManifest.xml:11:5-82
