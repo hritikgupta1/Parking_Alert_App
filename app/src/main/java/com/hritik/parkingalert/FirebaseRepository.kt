@@ -102,7 +102,8 @@ class FirebaseRepository {
 
             val document = db.collection("users").document(uid).get().await()
             if (!document.exists()) {
-                return Result.failure(Exception("User profile not found"))
+                auth.signOut()
+                return Result.failure(Exception("User account has been deleted."))
             }
 
             val status = document.getString("status") ?: "active"
@@ -337,12 +338,11 @@ class FirebaseRepository {
         return try {
             val normalizedTarget = normalizePlate(targetPlate)
             val normalizedRequester = normalizePlate(requesterPlate)
-            // AI Hindi Message requirement: "कृपया ध्यान दीजिए। आपकी गाड़ी रास्ता रोक रही है। कृपया अपनी गाड़ी हटाइये।"
-            val hindiMessage = "कृपया ध्यान दीजिए। आपकी गाड़ी ($normalizedTarget) रास्ता रोक रही है। वाहन $normalizedRequester को रास्ता देने के लिए कृपया अपनी गाड़ी हटाइये।"
+            val hinglishMessage = "Kripya dhyan dijiye. Aapki gaadi ($normalizedTarget) rasta rok rahi hai. Vahan $normalizedRequester ko rasta dene ke liye kripya apni gaadi hataiye."
             val alertData = hashMapOf(
                 "targetPlate" to normalizedTarget,
                 "requesterPlate" to normalizedRequester,
-                "message" to hindiMessage,
+                "message" to hinglishMessage,
                 "timestamp" to System.currentTimeMillis(),
                 "read" to false
             )
@@ -422,8 +422,46 @@ class FirebaseRepository {
         }
     }
 
+    suspend fun getAllParkingRelations(): Result<List<ParkingRelationModel>> {
+        return try {
+            val query = db.collection("parking_relations").get().await()
+            val list = query.documents.map { doc ->
+                ParkingRelationModel(
+                    id = doc.id,
+                    blockingPlate = doc.getString("blockingPlate") ?: "",
+                    blockedPlate = doc.getString("blockedPlate") ?: "",
+                    photoText = doc.getString("photoText") ?: "",
+                    createdAt = doc.getLong("createdAt") ?: 0L,
+                    expiresAt = doc.getLong("expiresAt") ?: 0L,
+                    active = doc.getBoolean("active") ?: true
+                )
+            }
+            Result.success(list)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     suspend fun deleteUserAccount(uid: String): Result<Unit> {
         return try {
+            val userDoc = db.collection("users").document(uid).get().await()
+            val vehiclePlate = userDoc.getString("vehicleNumber") ?: ""
+            if (vehiclePlate.isNotBlank()) {
+                val relations = db.collection("parking_relations")
+                    .whereEqualTo("blockingPlate", vehiclePlate)
+                    .get()
+                    .await()
+                for (doc in relations.documents) {
+                    doc.reference.delete().await()
+                }
+                val blockedRelations = db.collection("parking_relations")
+                    .whereEqualTo("blockedPlate", vehiclePlate)
+                    .get()
+                    .await()
+                for (doc in blockedRelations.documents) {
+                    doc.reference.delete().await()
+                }
+            }
             db.collection("users").document(uid).delete().await()
             Result.success(Unit)
         } catch (e: Exception) {

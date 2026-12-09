@@ -32,11 +32,11 @@ class ParkingAlertWorker(
                 .await()
 
             for (doc in query.documents) {
-                val message = doc.getString("message") ?: "कृपया ध्यान दीजिए। आपकी गाड़ी रास्ता रोक रही है।"
-                val requester = doc.getString("requesterPlate") ?: "अन्य वाहन"
-                val alertMsg = "वाहन $requester: $message"
+                val message = doc.getString("message") ?: "Kripya dhyan dijiye. Aapki gaadi rasta rok rahi hai."
+                val requester = doc.getString("requesterPlate") ?: "Unknown Vahan"
+                val alertMsg = "Vahan $requester: $message"
 
-                postBackgroundNotification(applicationContext, "स्मार्ट पार्किंग अलर्ट", alertMsg)
+                postBackgroundNotification(applicationContext, "Smart Parking Alert", alertMsg)
                 doc.reference.update("read", true).await()
             }
             return Result.success()

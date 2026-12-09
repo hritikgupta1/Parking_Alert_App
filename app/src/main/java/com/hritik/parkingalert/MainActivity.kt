@@ -373,7 +373,7 @@ private fun Dashboard(
     DisposableEffect(context) {
         val ttsInstance = TextToSpeech(context) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                tts?.language = Locale("hi", "IN")
+                tts?.language = Locale("en", "IN")
             }
         }
         tts = ttsInstance
@@ -383,11 +383,11 @@ private fun Dashboard(
         }
     }
 
-    // Real-time snapshot listener for Hindi AI voice priority alerts targeting THIS user's vehicle plate
+    // Real-time snapshot listener for Hinglish AI voice priority alerts targeting THIS user's vehicle plate
     DisposableEffect(user.vehiclePlate) {
         val registration = repository.listenForParkingAlerts(user.vehiclePlate) { requester, message ->
-            val alertMsg = "वाहन $requester: $message"
-            postLocalNotification(context, "स्मार्ट पार्किंग अलर्ट", alertMsg)
+            val alertMsg = "Vahan $requester: $message"
+            postLocalNotification(context, "Smart Parking Alert", alertMsg)
             tts?.speak(alertMsg, TextToSpeech.QUEUE_FLUSH, null, null)
         }
         onDispose {
@@ -400,10 +400,10 @@ private fun Dashboard(
         val unreadResult = repository.getUnreadAlertsForPlate(user.vehiclePlate)
         unreadResult.onSuccess { unreadList ->
             for (alert in unreadList) {
-                val requester = alert["requesterPlate"] as? String ?: "अन्य वाहन"
-                val message = alert["message"] as? String ?: "कृपया ध्यान दीजिए। आपकी गाड़ी रास्ता रोक रही है।"
-                val alertMsg = "वाहन $requester: $message"
-                postLocalNotification(context, "स्मार्ट पार्किंग अलर्ट", alertMsg)
+                val requester = alert["requesterPlate"] as? String ?: "Unknown Vahan"
+                val message = alert["message"] as? String ?: "Kripya dhyan dijiye. Aapki gaadi rasta rok rahi hai."
+                val alertMsg = "Vahan $requester: $message"
+                postLocalNotification(context, "Smart Parking Alert", alertMsg)
                 tts?.speak(alertMsg, TextToSpeech.QUEUE_FLUSH, null, null)
             }
         }
@@ -939,16 +939,18 @@ private fun AdminPanel(
     onMessage: (String) -> Unit
 ) {
     var users by remember { mutableStateOf<List<AppUser>>(emptyList()) }
+    var relations by remember { mutableStateOf<List<ParkingRelationModel>>(emptyList()) }
+    var selectedTab by remember { mutableStateOf(0) } // 0: Users, 1: Blocked Vehicle Data
     var searchQuery by remember { mutableStateOf("") }
-    var isLoadingUsers by remember { mutableStateOf(true) }
-    var auditLogs by remember { mutableStateOf<List<String>>(emptyList()) }
+    var isLoading by remember { mutableStateOf(true) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
-        val res = repository.getAllUsers()
-        res.onSuccess { users = it }
-        res.onFailure { onMessage("Failed to load users: ${it.localizedMessage}") }
-        isLoadingUsers = false
+        val userRes = repository.getAllUsers()
+        userRes.onSuccess { users = it }
+        val relRes = repository.getAllParkingRelations()
+        relRes.onSuccess { relations = it }
+        isLoading = false
     }
 
     val filteredUsers = users.filter {
@@ -957,10 +959,17 @@ private fun AdminPanel(
         it.vehiclePlate.contains(searchQuery, true)
     }
 
+    val filteredRelations = relations.filter {
+        it.blockedPlate.contains(searchQuery, true) ||
+        it.blockingPlate.contains(searchQuery, true) ||
+        it.photoText.contains(searchQuery, true)
+    }
+
     val totalUsers = users.size
     val activeUsers = users.count { it.status == "active" }
     val suspendedUsers = users.count { it.status == "suspended" }
     val blockedUsers = users.count { it.status == "blocked" }
+    val totalRelations = relations.size
 
     Column(
         Modifier
@@ -981,27 +990,41 @@ private fun AdminPanel(
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("System Statistics", style = MaterialTheme.typography.titleMedium)
-                Text("Total Registered Users: $totalUsers")
-                Text("Active Users: $activeUsers")
-                Text("Suspended Users: $suspendedUsers")
-                Text("Blocked Users: $blockedUsers")
+                Text("Total Registered Users: $totalUsers (Active: $activeUsers, Suspended: $suspendedUsers, Blocked: $blockedUsers)")
+                Text("Total Vehicle Blocked Reports: $totalRelations")
+            }
+        }
+
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(
+                onClick = { selectedTab = 0 },
+                colors = ButtonDefaults.buttonColors(containerColor = if (selectedTab == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant),
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Manage Users", color = if (selectedTab == 0) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Button(
+                onClick = { selectedTab = 1 },
+                colors = ButtonDefaults.buttonColors(containerColor = if (selectedTab == 1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant),
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Manage Blocked Data", color = if (selectedTab == 1) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            label = { Text("Search by name, email, or vehicle plate") },
+            label = { Text(if (selectedTab == 0) "Search users by name, email, vehicle" else "Search blocked data by plate") },
             modifier = Modifier.fillMaxWidth()
         )
 
-        Text("Registered Users Management", style = MaterialTheme.typography.titleMedium)
-
-        if (isLoadingUsers) {
+        if (isLoading) {
             Box(Modifier.fillMaxWidth().height(150.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-        } else {
+        } else if (selectedTab == 0) {
+            Text("Registered Users Management", style = MaterialTheme.typography.titleMedium)
             LazyColumn(
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -1022,43 +1045,98 @@ private fun AdminPanel(
                                 if (appUser.status != "suspended") {
                                     TextButton(onClick = {
                                         scope.launch {
-                                            repository.updateUserStatus(appUser.uid, "suspended")
-                                            users = repository.getAllUsers().getOrDefault(users)
-                                            auditLogs = auditLogs + "Suspended user ${appUser.email}"
-                                            onMessage("User suspended.")
+                                            val res = repository.updateUserStatus(appUser.uid, "suspended")
+                                            res.onSuccess {
+                                                users = repository.getAllUsers().getOrDefault(users)
+                                                onMessage("User suspended.")
+                                            }
+                                            res.onFailure {
+                                                onMessage("Failed: ${it.localizedMessage}. Check Firestore Rules.")
+                                            }
                                         }
                                     }) { Text("Suspend", color = MaterialTheme.colorScheme.tertiary) }
                                 }
                                 if (appUser.status != "blocked") {
                                     TextButton(onClick = {
                                         scope.launch {
-                                            repository.updateUserStatus(appUser.uid, "blocked")
-                                            users = repository.getAllUsers().getOrDefault(users)
-                                            auditLogs = auditLogs + "Blocked user ${appUser.email}"
-                                            onMessage("User blocked.")
+                                            val res = repository.updateUserStatus(appUser.uid, "blocked")
+                                            res.onSuccess {
+                                                users = repository.getAllUsers().getOrDefault(users)
+                                                onMessage("User blocked.")
+                                            }
+                                            res.onFailure {
+                                                onMessage("Failed: ${it.localizedMessage}. Check Firestore Rules.")
+                                            }
                                         }
                                     }) { Text("Block", color = MaterialTheme.colorScheme.error) }
                                 }
                                 if (appUser.status != "active") {
                                     TextButton(onClick = {
                                         scope.launch {
-                                            repository.updateUserStatus(appUser.uid, "active")
-                                            users = repository.getAllUsers().getOrDefault(users)
-                                            auditLogs = auditLogs + "Unblocked/Activated user ${appUser.email}"
-                                            onMessage("User activated.")
+                                            val res = repository.updateUserStatus(appUser.uid, "active")
+                                            res.onSuccess {
+                                                users = repository.getAllUsers().getOrDefault(users)
+                                                onMessage("User activated.")
+                                            }
+                                            res.onFailure {
+                                                onMessage("Failed: ${it.localizedMessage}. Check Firestore Rules.")
+                                            }
                                         }
                                     }) { Text("Unblock", color = MaterialTheme.colorScheme.primary) }
                                 }
                                 IconButton(onClick = {
                                     scope.launch {
-                                        repository.deleteUserAccount(appUser.uid)
-                                        users = users.filter { it.uid != appUser.uid }
-                                        auditLogs = auditLogs + "Deleted user ${appUser.email}"
-                                        onMessage("User account deleted.")
+                                        val res = repository.deleteUserAccount(appUser.uid)
+                                        res.onSuccess {
+                                            users = users.filter { u -> u.uid != appUser.uid }
+                                            val relRes = repository.getAllParkingRelations()
+                                            relRes.onSuccess { relations = it }
+                                            onMessage("User deleted from Firebase.")
+                                        }
+                                        res.onFailure {
+                                            onMessage("Failed to delete user: ${it.localizedMessage}. Check Firestore Rules.")
+                                        }
                                     }
                                 }) {
                                     Icon(Icons.Default.Delete, contentDescription = "Delete User", tint = MaterialTheme.colorScheme.error)
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            Text("Vehicle Blocked Data Management", style = MaterialTheme.typography.titleMedium)
+            LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(filteredRelations) { relation ->
+                    Card(Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("Blocked Vehicle: ${relation.blockedPlate}", style = MaterialTheme.typography.titleSmall)
+                                Text("Blocking Vehicle: ${relation.blockingPlate}", style = MaterialTheme.typography.bodySmall)
+                                Text("Details: ${relation.photoText}", style = MaterialTheme.typography.bodySmall)
+                                Text("Active: ${relation.active}", style = MaterialTheme.typography.bodySmall)
+                            }
+                            IconButton(onClick = {
+                                scope.launch {
+                                    val deleteRes = repository.deleteParkingRelation(relation.id)
+                                    deleteRes.onSuccess {
+                                        relations = relations.filter { it.id != relation.id }
+                                        onMessage("Blocked report deleted from Firebase.")
+                                    }
+                                    deleteRes.onFailure {
+                                        onMessage("Failed to delete: ${it.localizedMessage}")
+                                    }
+                                }
+                            }) {
+                                Icon(Icons.Default.Delete, contentDescription = "Delete Blocked Data", tint = MaterialTheme.colorScheme.error)
                             }
                         }
                     }

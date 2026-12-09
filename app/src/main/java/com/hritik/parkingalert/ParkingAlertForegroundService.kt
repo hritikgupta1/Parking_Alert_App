@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import android.speech.tts.TextToSpeech
 import androidx.core.app.NotificationCompat
 import com.google.firebase.auth.FirebaseAuth
@@ -23,15 +24,26 @@ class ParkingAlertForegroundService : Service(), TextToSpeech.OnInitListener {
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
     private var tts: TextToSpeech? = null
+    private var wakeLock: PowerManager.WakeLock? = null
 
     override fun onCreate() {
         super.onCreate()
         tts = TextToSpeech(this, this)
+        acquireWakeLock()
+    }
+
+    private fun acquireWakeLock() {
+        try {
+            val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
+            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ParkingAlert::ServiceWakeLock").apply {
+                acquire(24 * 60 * 60 * 1000L) // 24 hours max
+            }
+        } catch (_: Exception) {}
     }
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            tts?.language = Locale("hi", "IN")
+            tts?.language = Locale("en", "IN")
         }
     }
 
@@ -69,7 +81,7 @@ class ParkingAlertForegroundService : Service(), TextToSpeech.OnInitListener {
 
         val notification: Notification = NotificationCompat.Builder(this, channelId)
             .setContentTitle("Smart Parking Alert Active")
-            .setContentText("Running in background to protect your vehicle from blockages.")
+            .setContentText("Running in background to protect your vehicle from blockages (Screen-On/Off enabled).")
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setOngoing(true)
             .build()
@@ -89,16 +101,16 @@ class ParkingAlertForegroundService : Service(), TextToSpeech.OnInitListener {
                         .await()
 
                     for (doc in query.documents) {
-                        val message = doc.getString("message") ?: "कृपया ध्यान दीजिए। आपकी गाड़ी रास्ता रोक रही है।"
-                        val requester = doc.getString("requesterPlate") ?: "अन्य वाहन"
-                        val alertMsg = "वाहन $requester: $message"
+                        val message = doc.getString("message") ?: "Kripya dhyan dijiye. Aapki gaadi rasta rok rahi hai."
+                        val requester = doc.getString("requesterPlate") ?: "Unknown Vahan"
+                        val alertMsg = "Vahan $requester: $message"
 
                         postAlertNotification(alertMsg)
                         tts?.speak(alertMsg, TextToSpeech.QUEUE_FLUSH, null, null)
                         doc.reference.update("read", true).await()
                     }
                 } catch (_: Exception) {}
-                delay(8000) // Poll every 8 seconds in background
+                delay(6000) // Poll every 6 seconds in background
             }
         }
     }
@@ -108,16 +120,25 @@ class ParkingAlertForegroundService : Service(), TextToSpeech.OnInitListener {
         val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(channelId, "Parking Alerts", NotificationManager.IMPORTANCE_HIGH)
+            val channel = NotificationChannel(
+                channelId,
+                "Parking Alerts",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                enableLights(true)
+                enableVibration(true)
+            }
             notificationManager.createNotificationChannel(channel)
         }
 
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("स्मार्ट पार्किंग अलर्ट")
+            .setContentTitle("Smart Parking Alert (Voice Alert)")
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setDefaults(Notification.DEFAULT_ALL)
             .setAutoCancel(true)
             .build()
 
@@ -126,6 +147,11 @@ class ParkingAlertForegroundService : Service(), TextToSpeech.OnInitListener {
 
     override fun onDestroy() {
         super.onDestroy()
+        try {
+            if (wakeLock?.isHeld == true) {
+                wakeLock?.release()
+            }
+        } catch (_: Exception) {}
         tts?.stop()
         tts?.shutdown()
         serviceJob.cancel()
