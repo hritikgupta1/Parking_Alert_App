@@ -1,6 +1,3 @@
-# Parking_Alert_App
-Smart Android app that resolves parking blockages instantly using AI HD camera OCR, cross-device Firebase sync, real-time push alerts, Hindi AI voice synthesis, and direct phone calls.
-
 # 🚗 Smart Parking Alert (ParkingGuard Pro)
 
 An advanced Android application built with **Jetpack Compose**, **Kotlin**, **Firebase Auth**, **Cloud Firestore**, **Google ML Kit (AI OCR)**, and **Android Foreground Services**. Designed to instantly resolve parking blockages between drivers by auto-detecting vehicle plates, syncing cross-device push alerts, speaking natural Hindi AI voice synthesis, and placing direct phone calls.
