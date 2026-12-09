@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">434280874783</string>
+    <string name="google_api_key" translatable="false">AIzaSyCV6NXOt_bmIXgBlfQVa3MuqRKFlg_h9b8</string>
+    <string name="google_app_id" translatable="false">1:434280874783:android:036f366b666427a6cfa62a</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyCV6NXOt_bmIXgBlfQVa3MuqRKFlg_h9b8</string>
+    <string name="google_storage_bucket" translatable="false">parkingalert-8e37d.firebasestorage.app</string>
+    <string name="project_id" translatable="false">parkingalert-8e37d</string>
+</resources>

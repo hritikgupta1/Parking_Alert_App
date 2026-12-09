@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "com.hritik.parkingalert.app-debug-72:/xml_file_paths.xml.flat",
+        "source": "com.hritik.parkingalert.app-main-74:/xml/file_paths.xml"
+    }
+]

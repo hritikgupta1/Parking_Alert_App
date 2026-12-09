@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "434280874783",
+    "project_id": "parkingalert-8e37d",
+    "storage_bucket": "parkingalert-8e37d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:434280874783:android:036f366b666427a6cfa62a",
+        "android_client_info": {
+          "package_name": "com.hritik.parkingalert"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCV6NXOt_bmIXgBlfQVa3MuqRKFlg_h9b8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
